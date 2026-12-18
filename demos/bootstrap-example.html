@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap Example – Cafe Landing Page</title>
+  <link rel="stylesheet" href="../vendor/bootstrap.min.css">
+</head>
+<body>
+  <!-- Navbar: collapses into a hamburger menu below the "lg" breakpoint -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Bean &amp; Byte</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#book">Book</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="bg-light py-5 text-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Coffee for coders</h1>
+      <p class="lead">Built entirely from Bootstrap utility classes and components.</p>
+      <button class="btn btn-warning btn-lg" data-bs-toggle="modal" data-bs-target="#hello">Open modal</button>
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <!-- Grid: 1 column on phones, 2 on tablets, 3 on desktops -->
+    <h2 id="menu" class="mb-3">Menu <span class="badge text-bg-secondary">grid</span></h2>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      <div class="col"><div class="card h-100 shadow-sm"><div class="card-body"><h3 class="h5 card-title">Espresso</h3><p class="card-text">Short, strong and fast.</p></div><div class="card-footer text-muted">£2.50</div></div></div>
+      <div class="col"><div class="card h-100 shadow-sm"><div class="card-body"><h3 class="h5 card-title">Flat white</h3><p class="card-text">Smooth microfoam on a double shot.</p></div><div class="card-footer text-muted">£3.20</div></div></div>
+      <div class="col"><div class="card h-100 shadow-sm"><div class="card-body"><h3 class="h5 card-title">Cold brew</h3><p class="card-text">Steeped for 18 hours.</p></div><div class="card-footer text-muted">£3.60</div></div></div>
+    </div>
+
+    <div class="alert alert-info mt-4" role="alert">Alerts, badges, buttons and cards are ready-made components.</div>
+
+    <h2 id="faq" class="mt-5 mb-3">FAQ <span class="badge text-bg-secondary">accordion</span></h2>
+    <div class="accordion" id="acc">
+      <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#a1">Do you have Wi-Fi?</button></h3>
+        <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#acc"><div class="accordion-body">Yes – free and fast.</div></div></div>
+      <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a2">Can I bring a laptop?</button></h3>
+        <div id="a2" class="accordion-collapse collapse" data-bs-parent="#acc"><div class="accordion-body">Of course. Sockets at every table.</div></div></div>
+    </div>
+
+    <h2 id="book" class="mt-5 mb-3">Book a table <span class="badge text-bg-secondary">forms</span></h2>
+    <form class="row g-3 needs-validation" novalidate onsubmit="event.preventDefault();this.classList.add('was-validated');if(this.checkValidity()){document.getElementById('ok').classList.remove('d-none');}">
+      <div class="col-md-6"><label for="n" class="form-label">Name</label><input id="n" class="form-control" required><div class="invalid-feedback">Please enter your name.</div></div>
+      <div class="col-md-6"><label for="g" class="form-label">Guests</label><select id="g" class="form-select" required><option value="">Choose…</option><option>1–2</option><option>3–6</option></select><div class="invalid-feedback">Choose a group size.</div></div>
+      <div class="col-12"><button class="btn btn-dark">Reserve</button></div>
+      <div id="ok" class="alert alert-success d-none">Table reserved!</div>
+    </form>
+  </main>
+
+  <div class="modal fade" id="hello" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5">Hello from a modal</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <div class="modal-body">Bootstrap's JavaScript bundle powers modals, collapses and accordions.</div>
+  </div></div></div>
+
+  <script src="../vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>

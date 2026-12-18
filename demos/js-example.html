@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript Example – To-do list &amp; Password checker</title>
+  <style>
+    body{font-family:Segoe UI,system-ui,sans-serif;max-width:720px;margin:0 auto;padding:1rem;line-height:1.5;color:#1b2430}
+    h2{margin-top:1.6rem} .card{border:1px solid #c9d3de;border-radius:.6rem;padding:1rem;margin-bottom:1rem}
+    input[type=text],input[type=password]{padding:.5rem;width:min(100%,320px)} button{padding:.5rem .9rem;cursor:pointer}
+    ul{padding:0;list-style:none} li{display:flex;gap:.6rem;align-items:center;padding:.4rem 0;border-bottom:1px solid #e3e9f0}
+    li.done span{text-decoration:line-through;color:#78889b} li button{margin-left:auto}
+    .filters button[aria-pressed=true]{background:#0f5257;color:#fff}
+    #bar{height:10px;border-radius:6px;background:#dde5ee;overflow:hidden;margin:.5rem 0;max-width:320px} #fill{height:100%;width:0;transition:width .25s,background .25s}
+    .error{color:#b3261e;min-height:1.4em}
+  </style>
+</head>
+<body>
+  <h1>JavaScript showcase</h1>
+
+  <h2>1. To-do list (DOM, events, arrays, localStorage)</h2>
+  <div class="card">
+    <form id="todo-form"><label for="task" class="visually">New task</label>
+      <input id="task" type="text" placeholder="e.g. Finish my portfolio" autocomplete="off"> <button>Add</button></form>
+    <p class="error" id="todo-error" role="alert"></p>
+    <div class="filters"><button data-filter="all" aria-pressed="true">All</button> <button data-filter="active" aria-pressed="false">Active</button> <button data-filter="done" aria-pressed="false">Done</button></div>
+    <ul id="todo-list"></ul>
+    <p id="todo-count"></p>
+  </div>
+
+  <h2>2. Password strength checker (events, regex, conditionals)</h2>
+  <div class="card">
+    <label for="pw">Type a password</label><br>
+    <input id="pw" type="password" autocomplete="new-password">
+    <div id="bar"><div id="fill"></div></div>
+    <p id="pw-text" aria-live="polite">Start typing…</p>
+  </div>
+  <script src="js-example.js"></script>
+</body>
+</html>

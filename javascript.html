@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CET138 Full Stack Development ePortfolio – 5. JavaScript">
+<title>5. JavaScript | Roshan Yadav – ePortfolio</title>
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="index.html">Roshan yadav</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="full-stack.html">Full stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link active" href="javascript.html" aria-current="page">JavaScript</a></li></ul></div>
+  </div>
+</nav>
+<header class="hero"><div class="container d-flex align-items-center gap-3"><img src="images/javascript.svg" alt="JavaScript logo" class="hero-icon"><div><h1>5. JavaScript</h1><p class="lead mb-0">The behaviour layer: events, the DOM, validation and browser storage.</p></div></div></header>
+<main class="container">
+<section class="block"><h2>Key ideas</h2><div class="row row-cols-1 row-cols-md-2 g-3"><div class="col"><div class="panel concept h-100"><h3>Variables, functions and arrays</h3><p class="mb-0"><code>const</code>/<code>let</code>, arrow functions and array methods such as <code>filter()</code> and <code>forEach()</code> process and transform data.</p></div></div><div class="col"><div class="panel concept h-100"><h3>The DOM</h3><p class="mb-0">JavaScript reads and changes the page with <code>querySelector</code>, <code>createElement</code> and <code>textContent</code>, so pages update without reloading.</p></div></div><div class="col"><div class="panel concept h-100"><h3>Events</h3><p class="mb-0"><code>addEventListener</code> reacts to clicks, typing and form submission. <code>preventDefault()</code> stops default behaviour such as page reloads.</p></div></div><div class="col"><div class="panel concept h-100"><h3>Storage and validation</h3><p class="mb-0">Input is checked before use, regular expressions test patterns, and <code>localStorage</code> with JSON keeps data between visits.</p></div></div></div></section><section class="block"><h2>Live demonstration</h2>
+<p>The example below is a real, working page. <a href="demos/js-example.html" target="_blank" rel="noopener">Open it in a new tab</a> for the full-size version, or view its source in the <code>demos</code> folder.</p>
+<iframe class="demo-frame" src="demos/js-example.html" title="JavaScript example page" loading="lazy"></iframe></section>
+<section class="block"><h2>How the example works</h2><ol class="step-list"><li><strong>Data model.</strong> Tasks are stored as an array of objects <code>{id, text, done}</code>. The screen is always drawn from this array by a single <code>render()</code> function.</li><li><strong>Events.</strong> The form’s <code>submit</code> handler calls <code>preventDefault()</code>, trims the text and shows an error message if it is empty. Checkbox, Delete and filter buttons each have their own listeners.</li><li><strong>DOM manipulation.</strong> <code>render()</code> clears the list, uses <code>filter()</code> to choose the visible tasks, builds each <code>li</code> with <code>createElement</code> and uses <code>textContent</code> so user text can never inject HTML.</li><li><strong>Persistence.</strong> After every change the array is saved with <code>JSON.stringify</code> into <code>localStorage</code>, and read back with <code>JSON.parse</code> on load. Refresh the page and your tasks are still there.</li><li><strong>Password checker.</strong> An <code>input</code> event runs a <code>score()</code> function that uses regular expressions to check length, mixed case, digits and symbols, then updates the width and colour of the strength bar.</li></ol><h3 class="h6 mt-4">Rendering from data</h3><pre><code>function render() {
+  list.innerHTML = &#x27;&#x27;;
+  const visible = todos.filter(t =&gt; filter === &#x27;all&#x27; ||
+                  (filter === &#x27;done&#x27; ? t.done : !t.done));
+  visible.forEach(t =&gt; {
+    const li = document.createElement(&#x27;li&#x27;);
+    li.textContent = t.text;
+    list.appendChild(li);
+  });
+}</code></pre><h3 class="h6 mt-4">Validation with a regular expression</h3><pre><code>function score(value) {
+  let s = 0;
+  if (value.length &gt;= 8) s++;
+  if (/[a-z]/.test(value) &amp;&amp; /[A-Z]/.test(value)) s++;
+  if (/\d/.test(value)) s++;
+  if (/[^A-Za-z0-9]/.test(value)) s++;
+  return s;
+}</code></pre></section>
+<section class="block"><h2>What this shows</h2><div class="panel"><p class="mb-0">I can write event-driven JavaScript that updates the page, validates input, handles data in arrays and objects, and stores it in the browser. These are the same skills a full stack application uses to talk to a back-end API.</p></div></section>
+<div class="page-nav"><a class="btn btn-outline-secondary" href="bootstrap.html">&larr; Bootstrap</a><span></span></div>
+</main>
+<footer><div class="container d-flex flex-wrap justify-content-between gap-2">
+<span>CET138 Full Stack Development – Assignment 1 ePortfolio</span><span>&copy; 2026 Roshan Yadav</span></div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>

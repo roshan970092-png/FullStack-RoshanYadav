@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CET138 Full Stack Development ePortfolio – 3. CSS">
+<title>3. CSS | Roshan yadav – ePortfolio</title>
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="index.html">Roshan yadav</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="full-stack.html">Full stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link active" href="css.html" aria-current="page">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li></ul></div>
+  </div>
+</nav>
+<header class="hero"><div class="container d-flex align-items-center gap-3"><img src="images/css.svg" alt="CSS3 logo" class="hero-icon"><div><h1>3. CSS</h1><p class="lead mb-0">The presentation layer: layout, theming, responsiveness and motion.</p></div></div></header>
+<main class="container">
+<section class="block"><h2>Key ideas</h2><div class="row row-cols-1 row-cols-md-2 g-3"><div class="col"><div class="panel concept h-100"><h3>The cascade and selectors</h3><p class="mb-0">Rules are chosen by selector specificity and source order. I use element, class and pseudo-class selectors such as <code>:hover</code> and <code>:nth-child()</code>.</p></div></div><div class="col"><div class="panel concept h-100"><h3>Box model</h3><p class="mb-0">Every element is a box made of content, padding, border and margin. <code>box-sizing: border-box</code> makes widths easier to predict.</p></div></div><div class="col"><div class="panel concept h-100"><h3>Flexbox and Grid</h3><p class="mb-0">Flexbox lays items out in one dimension (navigation bars). Grid handles rows and columns together (galleries, page layouts).</p></div></div><div class="col"><div class="panel concept h-100"><h3>Responsive design</h3><p class="mb-0">Relative units, <code>minmax()</code> and <code>@media</code> queries let one page adapt from phone to desktop. I also respect <code>prefers-reduced-motion</code>.</p></div></div></div></section><section class="block"><h2>Live demonstration</h2>
+<p>The example below is a real, working page. <a href="demos/css-example.html" target="_blank" rel="noopener">Open it in a new tab</a> for the full-size version, or view its source in the <code>demos</code> folder.</p>
+<iframe class="demo-frame" src="demos/css-example.html" title="CSS example page" loading="lazy"></iframe></section>
+<section class="block"><h2>How the example works</h2><ol class="step-list"><li><strong>Custom properties.</strong> Colours are stored once as variables in <code>:root</code> (for example <code>--brand</code>) and reused throughout the stylesheet.</li><li><strong>Theme toggle without JavaScript.</strong> A hidden checkbox followed by the page wrapper uses the <code>:checked +</code> sibling selector to redefine the variables, so clicking the label switches between light and dark.</li><li><strong>Flexbox.</strong> The navigation bar uses <code>display:flex</code> with <code>gap</code>, and <code>margin-left:auto</code> pushes the Contact link to the far right.</li><li><strong>Grid.</strong> <code>repeat(auto-fit, minmax(150px, 1fr))</code> creates as many columns as fit, so the tiles reflow when you resize the window. The wide tile spans two columns and a media query makes it a single column on very small screens.</li><li><strong>Transitions and animation.</strong> The button lifts and scales on hover or keyboard focus using <code>transition</code> and <code>transform</code>; the spinner uses <code>@keyframes</code>. Both are switched off for users who prefer reduced motion.</li></ol><h3 class="h6 mt-4">Variables and the theme switch</h3><pre><code>:root{--bg:#f1f4f8; --fg:#16222e; --brand:#0f5257}
+.theme-switch:checked + .page{--bg:#0e161d; --fg:#e6edf5}
+.page{background:var(--bg); color:var(--fg)}</code></pre><h3 class="h6 mt-4">Responsive grid</h3><pre><code>.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+  gap:.8rem;
+}</code></pre><h3 class="h6 mt-4">Hover transition</h3><pre><code>.btn{transition:transform .2s, box-shadow .2s}
+.btn:hover{transform:translateY(-4px) scale(1.05)}</code></pre></section>
+<section class="block"><h2>What this shows</h2><div class="panel"><p class="mb-0">I can control layout, colour, spacing and motion with plain CSS, build layouts that respond to screen size, and organise styles with variables. This whole portfolio uses <code>css/style.css</code> for its own look, including an automatic dark mode.</p></div></section>
+<div class="page-nav"><a class="btn btn-outline-secondary" href="html.html">&larr; HTML</a><a class="btn btn-primary" href="bootstrap.html">Bootstrap &rarr;</a></div>
+</main>
+<footer><div class="container d-flex flex-wrap justify-content-between gap-2">
+<span>CET138 Full Stack Development – Assignment 1 ePortfolio</span><span>&copy; 2026 Roshan Yadav</span></div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>

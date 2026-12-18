@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CET138 Full Stack Development ePortfolio – 1. What is full stack development?">
+<title>1. What is full stack development? | Roshan Yadav – ePortfolio</title>
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="index.html">Roshan yadav</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link active" href="full-stack.html" aria-current="page">Full stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li></ul></div>
+  </div>
+</nav>
+<header class="hero"><div class="container d-flex align-items-center gap-3"><img src="images/fullstack.svg" alt="Full stack development logo" class="hero-icon"><div><h1>1. What is full stack development?</h1><p class="lead mb-0">How the front end, back end and database work together to deliver a dynamic web application.</p></div></div></header>
+<main class="container">
+<section class="block"><h2>Key ideas</h2><div class="row row-cols-1 row-cols-md-2 g-3"><div class="col"><div class="panel concept h-100"><h3>Front end (client side)</h3><p class="mb-0">Everything the user sees and touches in the browser: HTML for structure, CSS for appearance and JavaScript for behaviour. Frameworks such as Bootstrap or React speed this up.</p></div></div><div class="col"><div class="panel concept h-100"><h3>Back end (server side)</h3><p class="mb-0">Code that runs on a server, receives requests, applies business rules, checks who the user is and builds responses. Common choices are Node.js, Python, PHP, Java and C#.</p></div></div><div class="col"><div class="panel concept h-100"><h3>Database</h3><p class="mb-0">Where data is stored permanently: relational databases such as MySQL and PostgreSQL, or document stores such as MongoDB. The back end reads and writes it.</p></div></div><div class="col"><div class="panel concept h-100"><h3>APIs and HTTP</h3><p class="mb-0">The front end and back end communicate with HTTP requests (GET, POST, PUT, DELETE), usually exchanging JSON. REST APIs give each resource its own URL.</p></div></div></div></section>
+<section class="block"><h2>What is full stack development?</h2>
+<p>Full stack development means building <strong>every layer</strong> of a web application: the interface people see, the server logic behind it, and the database that stores the data. A full stack developer understands how these layers connect, even if they specialise in some more than others.</p>
+<p>A static website is just files sent to the browser. A <strong>dynamic web application</strong> builds its pages or data on demand from stored information, for example showing your own orders after you log in.</p></section>
+<section class="block"><h2>Interactive demonstration: the request cycle</h2>
+<p>Click each layer to see what it does in a typical "view my profile" request. The layers are ordered the way a request travels.</p>
+<div class="row g-3"><div class="col-md-5">
+<div id="layers" role="tablist" aria-label="Application layers">
+<button class="stack-layer l1 w-100 text-start border-0" data-i="0" role="tab">1. Browser (front end)<small>HTML, CSS, JavaScript</small></button>
+<button class="stack-layer l2 w-100 text-start border-0" data-i="1" role="tab">2. Web server / API (back end)<small>Node.js, Python, PHP…</small></button>
+<button class="stack-layer l3 w-100 text-start border-0" data-i="2" role="tab">3. Database<small>MySQL, PostgreSQL, MongoDB</small></button>
+</div></div>
+<div class="col-md-7"><div class="panel h-100" id="layer-info" aria-live="polite"><h3>Pick a layer</h3><p class="mb-0">Select a layer on the left to see its role in the request.</p></div></div></div>
+<h3 class="h6 mt-4">The flow in code form</h3><pre><code>Browser  --GET /api/profile/42--&gt;  Server
+Server   --SELECT * FROM users WHERE id = 42--&gt;  Database
+Database --row of data--&gt;  Server
+Server   --JSON {&quot;name&quot;:&quot;Sam&quot;,&quot;email&quot;:&quot;...&quot;}--&gt;  Browser
+Browser  JavaScript turns the JSON into HTML on the page</code></pre></section>
+<section class="block"><h2>How the demonstration works</h2>
+<p>The page above uses a small script that stores the description for each layer in an array of objects. When a button is clicked, a click event handler reads the button's <code>data-i</code> attribute and replaces the text in the information panel. It is a small front-end example of the same idea used in full stack apps: <em>data is separate from the display code</em>.</p></section>
+<section class="block"><h2>Technologies compared</h2><div class="table-responsive"><table class="compare">
+<thead><tr><th>Layer</th><th>Purpose</th><th>Examples I have used or studied</th></tr></thead><tbody>
+<tr><td>Front end</td><td>User interface and interaction</td><td>HTML, CSS, Bootstrap, JavaScript</td></tr>
+<tr><td>Back end</td><td>Logic, security, routing</td><td>Node.js / Express (concepts), server-side languages</td></tr>
+<tr><td>Database</td><td>Persistent storage</td><td>SQL and NoSQL databases</td></tr>
+<tr><td>Tools</td><td>Quality and teamwork</td><td>Git, browser dev tools, VS Code</td></tr></tbody></table></div></section>
+<script>
+const layers=[
+ {h:"Browser (front end)",p:"Shows the page and listens for clicks. JavaScript sends the request with fetch() and, when the JSON returns, updates the page without a full reload. It never sees the database directly."},
+ {h:"Web server / API (back end)",p:"Receives the request, checks the user is logged in, applies rules, asks the database for data and sends back a response. Secret keys and passwords stay here, never in the browser."},
+ {h:"Database",p:"Stores the data permanently in tables or documents. It answers queries from the server, for example finding the row for user 42."}];
+document.querySelectorAll('#layers button').forEach(b=>b.addEventListener('click',()=>{
+ const l=layers[b.dataset.i];
+ document.getElementById('layer-info').innerHTML='<h3></h3><p class="mb-0"></p>';
+ document.querySelector('#layer-info h3').textContent=l.h;
+ document.querySelector('#layer-info p').textContent=l.p;}));
+</script>
+<div class="page-nav"><a class="btn btn-outline-secondary" href="index.html">&larr; Home</a><a class="btn btn-primary" href="html.html">HTML &rarr;</a></div>
+</main>
+<footer><div class="container d-flex flex-wrap justify-content-between gap-2">
+<span>CET138 Full Stack Development – Assignment 1 ePortfolio</span><span>&copy; 2026 Roshan Yadav</span></div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>

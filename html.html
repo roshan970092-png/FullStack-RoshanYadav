@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CET138 Full Stack Development ePortfolio – 2. HTML">
+<title>2. HTML | Roshan Yadav – ePortfolio</title>
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg site-nav" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="index.html">Roshan yadav</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="full-stack.html">Full stack</a></li><li class="nav-item"><a class="nav-link active" href="html.html" aria-current="page">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li></ul></div>
+  </div>
+</nav>
+<header class="hero"><div class="container d-flex align-items-center gap-3"><img src="images/html.svg" alt="HTML5 logo" class="hero-icon"><div><h1>2. HTML</h1><p class="lead mb-0">The structure layer: meaningful, accessible markup for content, tables and forms.</p></div></div></header>
+<main class="container">
+<section class="block"><h2>Key ideas</h2><div class="row row-cols-1 row-cols-md-2 g-3"><div class="col"><div class="panel concept h-100"><h3>Semantic elements</h3><p class="mb-0">Tags like <code>header</code>, <code>nav</code>, <code>main</code>, <code>article</code> and <code>footer</code> describe the meaning of content. This helps screen readers, search engines and other developers.</p></div></div><div class="col"><div class="panel concept h-100"><h3>Document structure</h3><p class="mb-0">Every page needs a <code>DOCTYPE</code>, <code>html lang</code>, a <code>head</code> with the charset, viewport and title, and a <code>body</code> with the visible content.</p></div></div><div class="col"><div class="panel concept h-100"><h3>Forms and inputs</h3><p class="mb-0"><code>form</code>, <code>label</code>, typed <code>input</code>s (email, date…) and attributes such as <code>required</code> give built-in validation and good usability.</p></div></div><div class="col"><div class="panel concept h-100"><h3>Accessibility</h3><p class="mb-0">Alt text, <code>label for</code>, heading order, table headers with <code>scope</code> and ARIA labels make a page usable for everyone.</p></div></div></div></section><section class="block"><h2>Live demonstration</h2>
+<p>The example below is a real, working page. <a href="demos/html-example.html" target="_blank" rel="noopener">Open it in a new tab</a> for the full-size version, or view its source in the <code>demos</code> folder.</p>
+<iframe class="demo-frame" src="demos/html-example.html" title="HTML example page" loading="lazy"></iframe></section>
+<section class="block"><h2>How the example works</h2><ol class="step-list"><li>The page starts with <code>&lt;!DOCTYPE html&gt;</code> and a <code>lang</code> attribute, then the <code>head</code> sets the charset, viewport and title.</li><li>The layout uses semantic landmarks: <code>header</code> with a <code>nav</code>, one <code>main</code> containing an <code>article</code> and two <code>section</code>s, an <code>aside</code> and a <code>footer</code>.</li><li>Content is organised with headings in order (h1 → h2 → h3), an unordered list, an ordered list and a <code>figure</code> with a <code>figcaption</code> around an inline SVG image.</li><li>A data <code>table</code> uses <code>caption</code>, <code>thead</code>, <code>tbody</code> and <code>th scope="col"</code> so the data relationships are clear.</li><li>The form groups fields with <code>fieldset</code> and <code>legend</code>. Each field has a matching <code>label</code>, and <code>required</code>, <code>type="email"</code> and <code>type="date"</code> let the browser validate input before submitting.</li></ol><h3 class="h6 mt-4">Semantic page skeleton</h3><pre><code>&lt;header&gt;&lt;h1&gt;Trail Notes&lt;/h1&gt;&lt;nav aria-label=&quot;Main&quot;&gt;…&lt;/nav&gt;&lt;/header&gt;
+&lt;main&gt;
+  &lt;article&gt;…&lt;/article&gt;
+  &lt;aside&gt;…&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;…&lt;/footer&gt;</code></pre><h3 class="h6 mt-4">An accessible form field</h3><pre><code>&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; required&gt;</code></pre></section>
+<section class="block"><h2>What this shows</h2><div class="panel"><p class="mb-0">I can structure a page with meaningful elements rather than generic <code>div</code>s, add accessible tables, lists, images and forms, and use native browser validation. HTML on its own is deliberately unstyled; the next section adds the presentation layer.</p></div></section>
+<div class="page-nav"><a class="btn btn-outline-secondary" href="full-stack.html">&larr; Full stack</a><a class="btn btn-primary" href="css.html">CSS &rarr;</a></div>
+</main>
+<footer><div class="container d-flex flex-wrap justify-content-between gap-2">
+<span>CET138 Full Stack Development – Assignment 1 ePortfolio</span><span>&copy; 2026 Roshan Yadav</span></div></footer>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>

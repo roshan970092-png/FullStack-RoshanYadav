@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS Example – Layout, Variables &amp; Transitions</title>
+  <link rel="stylesheet" href="css-example.css">
+</head>
+<body>
+  <input type="checkbox" id="theme" class="theme-switch">
+  <div class="page">
+    <header class="bar">
+      <h1>CSS showcase</h1>
+      <label for="theme" class="toggle" tabindex="0">Toggle theme</label>
+    </header>
+
+    <h2>1. Flexbox navigation</h2>
+    <nav class="flex-nav"><a href="#">Home</a><a href="#">About</a><a href="#">Work</a><a href="#" class="push">Contact</a></nav>
+
+    <h2>2. Responsive CSS Grid (resize the window)</h2>
+    <div class="grid">
+      <div class="tile">One</div><div class="tile">Two</div><div class="tile">Three</div>
+      <div class="tile wide">Wide tile (spans 2 columns)</div><div class="tile">Five</div>
+    </div>
+
+    <h2>3. Hover, transitions &amp; transforms</h2>
+    <button class="btn">Hover or focus me</button>
+    <div class="spinner" aria-hidden="true"></div>
+
+    <h2>4. Selectors &amp; pseudo-classes</h2>
+    <ul class="zebra"><li>Odd rows are shaded</li><li>Even rows are not</li><li>Using :nth-child</li><li>The last one has ::after content</li></ul>
+  </div>
+</body>
+</html>
